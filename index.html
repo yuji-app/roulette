@@ -9,15 +9,11 @@
     body {
       margin: 0;
       font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(214, 175, 138, 0.24), transparent 42%),
-        radial-gradient(circle at 85% 82%, rgba(166, 184, 158, 0.22), transparent 45%),
-        linear-gradient(180deg, #faf5ee 0%, #f1e7d8 100%);
+      background: linear-gradient(180deg, #faf5ee 0%, #f1e7d8 100%);
       color: #433025;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
       padding: 28px 16px 40px;
     }
     .app {
@@ -27,9 +23,7 @@
       border: 1px solid #e6d7c3;
       border-radius: 24px;
       padding: 28px 22px 26px;
-      box-shadow:
-        0 14px 34px rgba(84, 56, 36, 0.10),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 34px rgba(84, 56, 36, 0.10);
       text-align: center;
     }
     .cafe-tag {
@@ -46,9 +40,7 @@
     h1 {
       margin: 0 0 22px;
       font-size: 1.5rem;
-      font-weight: 700;
       color: #4a3224;
-      letter-spacing: 0.04em;
     }
     .wheel-wrap {
       position: relative;
@@ -57,10 +49,8 @@
       margin: 0 auto 24px;
       padding: 8px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #efe2d0, #d8c2a6);
-      box-shadow:
-        0 10px 22px rgba(74, 50, 36, 0.14),
-        inset 0 2px 6px rgba(255, 255, 255, 0.8);
+      background: #e8d7c0;
+      box-shadow: 0 10px 22px rgba(74, 50, 36, 0.14);
     }
     .pointer {
       position: absolute;
@@ -72,7 +62,6 @@
       border-left: 14px solid transparent;
       border-right: 14px solid transparent;
       border-top: 26px solid #a85638;
-      filter: drop-shadow(0 3px 4px rgba(67, 48, 37, 0.25));
       z-index: 3;
     }
     canvas {
@@ -86,22 +75,18 @@
       width: 100%;
       padding: 15px 18px;
       font-size: 1.08rem;
-      font-weight: 700;
+      font-weight: bold;
       letter-spacing: 0.08em;
       color: #fffaf3;
-      background: linear-gradient(180deg, #7c5238 0%, #5e3b26 100%);
+      background: #6e4730;
       border: none;
       border-radius: 14px;
-      box-shadow: 0 5px 0 #422819, 0 10px 18px rgba(67, 48, 37, 0.18);
+      box-shadow: 0 5px 0 #472c1d;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
-    }
-    button.spin-btn:hover:not(:disabled) {
-      filter: brightness(1.05);
     }
     button.spin-btn:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 2px 0 #422819, 0 5px 10px rgba(67, 48, 37, 0.15);
+      box-shadow: 0 2px 0 #472c1d;
     }
     button.spin-btn:disabled {
       background: #c9b5a2;
@@ -112,11 +97,8 @@
       margin-top: 18px;
       min-height: 32px;
       font-size: 1.18rem;
-      font-weight: 700;
+      font-weight: bold;
       color: #8f472e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .items-box {
       margin-top: 22px;
@@ -127,7 +109,7 @@
     .items-box label {
       display: block;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: bold;
       margin-bottom: 8px;
       color: #6d503d;
     }
@@ -143,31 +125,18 @@
       border: 1px solid #dcc8af;
       border-radius: 12px;
       resize: vertical;
-      outline: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    textarea:focus {
-      background: #ffffff;
-      border-color: #9c6f50;
     }
     button.update-btn {
       margin-top: 10px;
       padding: 9px 16px;
       font-family: inherit;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: bold;
       color: #553724;
       background: #f2e6d5;
       border: 1px solid #d6c0a5;
       border-radius: 10px;
       cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-    button.update-btn:hover {
-      background: #e8d7c0;
-    }
-    button.update-btn:active {
-      transform: translateY(1px);
     }
   </style>
 </head>
@@ -201,16 +170,7 @@
     const itemsInput = document.getElementById("itemsInput");
     const resultEl = document.getElementById("result");
 
-    const colors = [
-      "#d49a6a", // キャラメルラテ
-      "#9fb394", // ピスタチオ
-      "#c97b63", // テラコッタ
-      "#d9be8c", // ミルクティー
-      "#8fa3b0", // くすみブルーグレイ
-      "#cfa08c", // シナモン
-      "#b5a48b", // モカベージュ
-      "#a67c68"  // ローステッドコーヒー
-    ];
+    const colors = ["#d49a6a", "#9fb394", "#c97b63", "#d9be8c", "#8fa3b0", "#cfa08c", "#b5a48b", "#a67c68"];
     let items = ["ラーメン", "カレー", "寿司", "パスタ", "焼肉"];
     let angle = 0;
     let spinning = false;
@@ -220,4 +180,100 @@
       const cy = canvas.height / 2;
       const r = canvas.width / 2 - 6;
       const count = items.length;
-      const slice = (
+      const slice = (Math.PI * 2) / count;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < count; i++) {
+        const start = angle + i * slice;
+        const end = start + slice;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fill();
+        ctx.strokeStyle = "#fffaf2";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + slice / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#fffdf9";
+        ctx.font = "bold 27px sans-serif";
+        ctx.fillText(items[i], r - 26, 9);
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+      ctx.fillStyle = "#fffaf2";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#6d4832";
+      ctx.stroke();
+    }
+
+    function getWinner() {
+      const count = items.length;
+      const slice = (Math.PI * 2) / count;
+      const pointerAngle = ((Math.PI * 1.5 - angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const index = Math.floor(pointerAngle / slice) % count;
+      return items[index];
+    }
+
+    spinBtn.addEventListener("click", () => {
+      if (spinning || items.length < 2) return;
+      spinning = true;
+      spinBtn.disabled = true;
+      resultEl.textContent = "";
+
+      const extraSpin = Math.PI * 2 * (5 + Math.random() * 4);
+      const targetAngle = angle + extraSpin;
+      const startAngle = angle;
+      const duration = 2600;
+      const startTime = performance.now();
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        angle = startAngle + (targetAngle - startAngle) * easeOut;
+        drawWheel();
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          angle %= Math.PI * 2;
+          spinning = false;
+          spinBtn.disabled = false;
+          resultEl.textContent = "結果： " + getWinner();
+        }
+      }
+
+      requestAnimationFrame(animate);
+    });
+
+    updateBtn.addEventListener("click", () => {
+      const lines = itemsInput.value
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean);
+      if (lines.length < 2) {
+        alert("項目を2つ以上入れてください。");
+        return;
+      }
+      items = lines;
+      angle = 0;
+      resultEl.textContent = "";
+      drawWheel();
+    });
+
+    drawWheel();
+  </script>
+</body>
+</html>
+
